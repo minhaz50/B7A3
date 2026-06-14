@@ -4,4 +4,22 @@ CREATE TABLE Users (
     email VARCHAR(100),
     role VARCHAR(50),
     phone_number VARCHAR(20)
-)
+);
+
+CREATE TABLE Matches (
+    match_id INT PRIMARY KEY,
+    fixture VARCHAR(100),
+    tournament_category VARCHAR(50),
+    base_ticket_price DECIMAL(10,2),
+    match_status VARCHAR(30)
+);
+
+
+CREATE TABLE Bookings (
+    booking_id INT PRIMARY KEY,
+    user_id INT REFERENCES Users(user_id),
+    match_id INT REFERENCES Matches(match_id),
+    seat_number VARCHAR(20),
+    payment_status VARCHAR(30),
+    total_cost DECIMAL(10,2)
+);
